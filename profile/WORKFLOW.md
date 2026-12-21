@@ -42,6 +42,10 @@ Order of sources, best first: the researcher’s own CV or institution page; the
 
 ## Step 3. Research directions over time, key papers / 研究方向和关键论文
 
+For a paper inventory, research synthesis or a proposal for this lab, follow [Research fit](RESEARCH_FIT.md). For a focused request use only the relevant steps, starting with identity. Keep proposals separate from the public profile; Step 15's format check is only for full profiles. Paper-list and original-title filing: `templates/paper-archive.en.md` and `templates/paper-archive.zh.md`. Figure-level claims: `templates/evidence-matrix.en.md` and `templates/evidence-matrix.zh.md`. A lab proposal or interview brief: `templates/research-proposal-brief.en.md` and `templates/research-proposal-brief.zh.md`. These three pairs are not checked by `check_profile.py`.
+
+查全论文、凝练主线或对接课题时读[论文与选题](RESEARCH_FIT.md)。专项请求从身份核对开始，按需选用步骤。研究建议与公开档案分开；第 15 步的格式检查仅用于完整档案。论文清单与原题归档用 `templates/paper-archive.en.md`、`templates/paper-archive.zh.md`。关键论点逐图核验用 `templates/evidence-matrix.en.md`、`templates/evidence-matrix.zh.md`。课题或面谈简报用 `templates/research-proposal-brief.en.md`、`templates/research-proposal-brief.zh.md`。这三组不跑 `check_profile.py`。
+
 ```text
 python3 profile/scripts/openalex_author.py fetch --id A1234567890 --out work/<slug>/openalex
 python3 profile/scripts/openalex_author.py summary --dir work/<slug>/openalex --out work/<slug>/openalex/summary.md
@@ -85,9 +89,9 @@ The script refuses pages that robots.txt disallows or that show a sign-in or sec
 python3 profile/scripts/coauthors.py --dir work/<slug>/openalex --out-dir work/<slug>/network --top 25
 ```
 
-Report frequent co-authors, long-running ties, and how many papers had a trainee-looking first author with the subject last. Merge split ids by hand and say so. A frequent co-author is a lead.
+Report frequent co-authors, long-running ties, and how many papers had a trainee-looking first author with the subject last. Merge split ids by hand and say so. A frequent co-author is a lead. Classify every related name into three tiers before writing a relationship: published co-authorship, topic overlap, and methodological reference. Only published co-authorship may be written as collaboration on that paper. Topic overlap is for comparative reading. Methodological reference is for technique.
 
-写出合作最多的人、长期合作，以及研究者为末位作者而第一作者像学生的论文数。拆开的编号手工合并并说明。合作次数多只是线索。
+写出合作最多的人、长期合作，以及研究者为末位作者而第一作者像学生的论文数。拆开的编号手工合并并说明。合作次数多只是线索。写关系之前先把相关人名分成三档：已发表共同署名、主题重叠、方法参照。只有已发表共同署名，才能写成在该论文中合作过。主题重叠用于比较阅读。方法参照用于技术借鉴。
 
 ## Step 8. Mentoring signals / 带学生方式的信号
 
@@ -105,13 +109,14 @@ Where to look: the researcher’s own autobiography or prize biography, intervie
 
 ```text
 python3 profile/scripts/social_links.py page --url https://example.org/lab/ --out work/<slug>/social_links.md
-python3 profile/scripts/social_links.py mastodon --acct @name@instance.example --out work/<slug>/mastodon.md
+python3 profile/scripts/social_links.py mastodon --acct @name@instance.example --official-url https://example.org/ --out work/<slug>/mastodon.md
 python3 profile/scripts/social_links.py bluesky --handle name.bsky.social --out work/<slug>/bluesky.md
+python3 profile/scripts/social_links.py github --user login --official-url https://example.org/ --out work/<slug>/github.md
 ```
 
-Start from the official pages: the lab page, the institution page and the ORCID record often link to accounts. Then check the platforms in the template: X, Google Scholar, ResearchGate, Bluesky or Mastodon, LinkedIn, Facebook, Instagram, a personal site or blog, GitHub, YouTube, and for Chinese researchers WeChat public accounts, Weibo and Zhihu. An account counts only if an official page links to it or the account links back to an official page; the same name is not enough, because many people share a name. Look only at what is public without signing in. X, LinkedIn, Facebook and Instagram usually need a sign-in: write not checked: sign-in needed, and do not sign in, do not use someone else’s session, do not scrape. Do not read locked or private accounts. Record type of content, date of the last post and the address. For an ordinary person this step may be the main source of public information, and it may still find nothing: write that.
+Grade every candidate account with [Social matching](../strategies/SOCIAL_MATCHING.md): A verified, B one-way lead unverified, C namesake or excluded. `--official-url` on `mastodon` and `github` is a local backlink hint, not by itself an A-grade confirmation. Start from the official pages: the lab page, the institution page and the ORCID record often link to accounts. Then check the platforms in the template: X, Google Scholar, ResearchGate, Bluesky or Mastodon, LinkedIn, Facebook, Instagram, Threads, a personal site or blog, GitHub, YouTube, and for Chinese researchers WeChat public accounts, Weibo, Zhihu, Bilibili, Xiaohongshu, Douyin, and podcast pages on Xiaoyuzhou, Apple Podcasts or Spotify. An account counts only if an official page links to it or the account links back to an official page; the same name is not enough, because many people share a name. Look only at what is public without signing in. X, LinkedIn, Facebook, Instagram, Threads, Xiaohongshu and Douyin usually need a sign-in: write not checked: sign-in needed, and do not sign in, do not use someone else’s session, do not scrape. Do not read locked or private accounts. Record type of content, date of the last post and the address. For an ordinary person this step may be the main source of public information, and it may still find nothing: write that.
 
-先看官方页面：课题组页面、机构页面和 ORCID 记录常常链接到账号。再逐个查模板里的平台：X、Google Scholar、ResearchGate、Bluesky 或 Mastodon、LinkedIn、Facebook、Instagram、个人网站或博客、GitHub、YouTube，中国的研究者再查微信公众号、微博和知乎。账号要算数，必须官方页面链接到它，或者账号反过来链接到官方页面；同名不够，因为重名的人很多。只看不登录就能看到的公开内容。X、LinkedIn、Facebook、Instagram 通常要登录：写"未查：需要登录"，不要登录，不借用别人的会话，不抓取。不看加锁或私密的账号。记录内容类型、最近一条的日期和地址。对普通人，这一步可能是公开信息的主要来源，也可能什么都找不到：照实写。
+按 [社交媒体匹配](../strategies/SOCIAL_MATCHING.md) 给每个候选账号分级：A 已确认归属、B 单向线索待核、C 同名候选或排除。`mastodon` 与 `github` 的 `--official-url` 只是本地回链提示，本身还不够升为 A 级。先看官方页面：课题组页面、机构页面和 ORCID 记录常常链接到账号。再逐个查模板里的平台：X、Google Scholar、ResearchGate、Bluesky 或 Mastodon、LinkedIn、Facebook、Instagram、Threads、个人网站或博客、GitHub、YouTube，中国的研究者再查微信公众号、微博、知乎、B站、小红书、抖音，以及小宇宙、Apple Podcasts 或 Spotify 上的播客页。账号要算数，必须官方页面链接到它，或者账号反过来链接到官方页面；同名不够，因为重名的人很多。只看不登录就能看到的公开内容。X、LinkedIn、Facebook、Instagram、Threads、小红书、抖音通常要登录：写"未查：需要登录"，不要登录，不借用别人的会话，不抓取。不看加锁或私密的账号。记录内容类型、最近一条的日期和地址。对普通人，这一步可能是公开信息的主要来源，也可能什么都找不到：照实写。
 
 ## Step 11. Community reactions / 社区反应
 
@@ -149,6 +154,6 @@ Fix every ERROR. Read every WARN. Then open ten of your own claims at random in 
 
 ## Optional output: WeChat longread / 可选输出：公众号长文
 
-For a public figure whose life is worth a long article, use the profile as the fact sheet: copy the cited facts into `work/<slug>/facts.md` (templates/facts.md) and continue with the four steps in SKILL.md. The longread has its own rules and is a different product: it tells a story and does not carry a fit checklist or mentoring signals. A longread about a living person keeps to professional life and published work.
+For the biology series, copy the cited public facts into `work/<slug>/facts.md` using the [fact sheet](../templates/facts.md) and follow the [longread workflow](../references/longread.md). Leave out the fit checklist and mentoring signals. For living subjects, stick to professional life and published work.
 
-对值得写长文的公众人物，把档案当作事实表：把带出处的事实抄进 `work/<slug>/facts.md`（templates/facts.md），再按 SKILL.md 里的四步继续。长文是另一种产品：它讲故事，不带匹配度清单和带学生方式的信号。写在世人物的长文，只写职业生活和已发表的工作。
+写生物学名人系列时，按[事实表](../templates/facts.md)把有公开出处的事实整理到 `work/<slug>/facts.md`，再按[长文流程](../references/longread.md)继续。正文不带匹配度清单或带学生方式的信号。在世人物只写职业生活和已发表的工作。

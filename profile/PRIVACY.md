@@ -1,8 +1,8 @@
 # Privacy and neutrality limits / 隐私和中立的边界
 
-A profile of a researcher is a tool for a decision about work. It is not a file on a person.
+These limits apply to all people and all angles, including a request for the person away from public appearances. Use published accounts of specific experiences, not an investigation into private life.
 
-研究者档案是做工作决定的工具，不是一个人的档案袋。
+适用于所有人物和角度。「私下的一面」可以讲本人在公开专访、回忆录或随笔里主动谈过的兴趣、日常习惯与具体经历，以及具名亲历者已公开的相处片段。写清是谁的视角；不把一次回忆概括为「真实人品」。下列隐私限制同样适用。
 
 ## Allowed / 可以收集
 
@@ -28,9 +28,9 @@ A profile of a researcher is a tool for a decision about work. It is not a file 
 
 ## Ordinary people and thin records / 普通人和资料很少的情况
 
-Most researchers are not famous. A graduate student or a new assistant professor may have a lab page, an ORCID record and a few papers, and nothing else. Check the public social media and institutional pages anyway, because that is often all there is. When little is public, say so plainly in the profile ("little public information: only the professional record is public") and keep the profile short. Do not pad it with guesses, with same-name results, or with material from non-public places. A short honest profile is a good result.
+For someone with a small public footprint, stay with the work, event or account the user identified. Do not expand the search to unrelated accounts or people around them. If no published account covers the requested angle, say so and stop.
 
-大多数研究者不是名人。研究生或新任助理教授可能只有一个课题组页面、一条 ORCID 记录和几篇论文。公开的社交媒体和机构页面仍然要查，因为常常只有这些。公开的很少，就在档案里直说（"公开信息很少：只有职业记录是公开的"），档案保持简短。不要用猜测、同名结果或来自非公开渠道的材料凑数。简短而诚实的档案就是好结果。
+普通人可能只有一次公开活动、一个项目署名或一篇作品。围绕已确认的公开场景回答，不跨站拼接生活轨迹，不转向调查身边人。所问角度缺材料时，说明查到的范围，简短收尾。
 
 ## Reactions are reactions / 反应只是反应
 
@@ -56,6 +56,6 @@ Do not copy it. Leave it out of the profile and out of notes. If it is about a s
 
 ## Sharing / 分享
 
-Profiles of real people stay in your own workspace (`work/` is not committed). Share only with the people helping you decide, and not with the researcher unless they ask. The worked example in examples/ is built only from public pages and records, and is a demonstration of the method, not an assessment of the person.
+Keep real-person working notes in your workspace (`work/` is not committed). Do not share them automatically. Public examples demonstrate a method, not an assessment of the person.
 
-真人的档案留在自己的工作区（`work/` 不提交）。只分享给帮你做决定的人，除非研究者提出，否则不给本人看。examples/ 里的案例只用公开页面和记录，是方法演示，不是对这个人的评价。
+真人调研笔记留在自己的工作区（`work/` 不提交），不自动分享。公开案例用于演示方法，不是对人物的评判。

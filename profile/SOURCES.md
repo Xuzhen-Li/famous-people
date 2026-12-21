@@ -90,15 +90,23 @@ Tick a source only after you opened it and wrote it in section 17 of the profile
 
 ## K. Social media and public presence / 社交媒体和公开形象
 
+Grade every candidate account with [Social matching](../strategies/SOCIAL_MATCHING.md). Do not sign in and do not go around a login wall. A public summary or a link attribution that is visible without signing in may be recorded. Anything that needs a login is written `not checked: sign-in needed` / `未查：需要登录`.
+
+按 [社交媒体匹配](../strategies/SOCIAL_MATCHING.md) 给每个候选账号分级。不登录，不绕登录墙。免登录可见的公开摘要或链接归属可以记下。需要登录的部分写 `not checked: sign-in needed` / `未查：需要登录`。
+
 | Done | Source | Address | Gives | Watch out for |
 |---|---|---|---|---|
 | [ ] | Links on official pages | via social_links.py page | Accounts that an official page ties to the person | A link on a lab page can point to an institute account, not the person |
 | [ ] | Mastodon public profile | https://INSTANCE/api/v1/accounts/lookup?acct=NAME (via social_links.py) | Bio, creation date, post count, date of last post | Same name is not the same person; needs an official link |
 | [ ] | Bluesky public profile | https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile (via social_links.py) | Bio, post count | Same as above |
-| [ ] | X, Facebook, Instagram, LinkedIn | the platform | Public posts, if visible without signing in | Usually need a sign-in: write not checked: sign-in needed |
+| [ ] | GitHub public user | https://api.github.com/users/LOGIN (via social_links.py github) | Name, bio, company, blog, public repo count | A login that only matches the name is not enough; `--official-url` is a backlink hint |
+| [ ] | X, Facebook, Instagram, LinkedIn, Threads | the platform | Public posts or a short public card, if visible without signing in | Usually need a sign-in: write `not checked: sign-in needed` / `未查：需要登录`. Do not sign in |
 | [ ] | Google Scholar, ResearchGate | the platform | A profile page, if the person keeps one | Look by eye; they block scripts. Do not scrape |
-| [ ] | Personal site, blog, GitHub, YouTube | linked from official pages | Public writing, code, talks | Check the account is the person via a link both ways |
-| [ ] | WeChat public account, Weibo, Zhihu | the platform | Public posts by a Chinese researcher | Often need an app or a sign-in: write not checked if so |
+| [ ] | Personal site, blog, YouTube | linked from official pages | Public writing, talks | Check the account is the person via a link both ways |
+| [ ] | WeChat public account, Weibo, Zhihu | the platform | Public posts by a Chinese researcher | Often need an app or a sign-in: write `未查：需要登录` if so |
+| [ ] | Bilibili / B站 | https://space.bilibili.com or a link from an official page | Public space: name, bio, public uploads | A same-name space is not the person; a hidden space: write `未查：需要登录` |
+| [ ] | Xiaohongshu / 小红书, Douyin / 抖音 | the platform | A public card or link attribution, if visible without signing in | Usually a login or app wall: write `not checked: sign-in needed` / `未查：需要登录`. Do not sign in |
+| [ ] | Podcasts / 播客站 | Xiaoyuzhou (xiaoyuzhoufm.com), Apple Podcasts, Spotify `/show/` or `/episode/` | Show title, host names, episode list | An ordinary Spotify music page is not a podcast show. If the catalogue asks for a sign-in: write `not checked: sign-in needed` |
 
 ## L. Community reactions / 社区反应
 
@@ -113,4 +121,6 @@ Tick a source only after you opened it and wrote it in section 17 of the profile
 
 ## M. Not used / 不使用
 
-LinkedIn and other sign-in sites, Scopus and Web of Science (login), anything behind a paywall you do not hold, private social media, rating sites and anonymous posts, any page that shows a security check to a script, and any private message. 需要登录的站点、没有权限的付费库、私人社交媒体、评分网站和匿名帖子、对脚本出现安全验证的页面、任何私人消息，都不使用。
+Do not sign in. Do not go around a login wall. LinkedIn, X, Xiaohongshu, Douyin, Threads and other login-walled platforms: record only a public summary or a link attribution that is visible without signing in; write `not checked: sign-in needed` / `未查：需要登录` for anything that needs a login. Also unused: Scopus and Web of Science (login), anything behind a paywall you do not hold, private or locked social media, rating sites and anonymous posts, any page that shows a security check to a script, and any private message.
+
+不登录，不绕登录墙。LinkedIn、X、小红书、抖音、Threads 及其他登录墙平台：只记免登录可见的公开摘要或链接归属；需要登录的部分写 `not checked: sign-in needed` / `未查：需要登录`。同样不使用：需要登录的 Scopus 和 Web of Science、没有权限的付费库、私人或加锁的社交媒体、评分网站和匿名帖子、对脚本出现安全验证的页面、任何私人消息。
