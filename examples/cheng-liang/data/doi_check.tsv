@@ -1,0 +1,23 @@
+doi	in_crossref	title_overlap	year_diff	notices	openalex_retracted_flag	crossref_type
+10.1038/s41590-021-00898-1	yes	1.00	0		False	journal-article
+10.1038/s41423-026-01398-8	yes	1.00	0		False	journal-article
+10.1172/jci82124	yes	1.00	0		False	journal-article
+10.1126/scitranslmed.adr3930	yes	1.00	0		False	journal-article
+10.1016/j.vaccine.2017.09.052	yes	1.00	0		False	journal-article
+10.1016/j.isci.2020.101463	yes	1.00	0		False	journal-article
+10.1128/jvi.00233-19	yes	1.00	0		False	journal-article
+10.3390/v17081099	yes	1.00	0		False	journal-article
+10.1371/journal.ppat.1008082	yes	1.00	0		False	journal-article
+10.1016/j.isci.2022.105319	yes	1.00	0		False	journal-article
+10.1172/jci.insight.135344	yes	1.00	0		False	journal-article
+10.1002/cpz1.50	yes	1.00	0		False	journal-article
+10.1128/jvi.01389-16	yes	1.00	1		False	journal-article
+10.1002/ddr.70178	yes	1.00	0		False	journal-article
+10.1097/id9.0000000000000109	yes	1.00	0		False	journal-article
+10.4049/jimmunol.200.supp.109.6	yes	1.00	0		False	journal-article
+10.1093/bib/bbac084	yes	1.00	0		False	journal-article
+10.4049/jimmunol.198.supp.78.21	yes	1.00	0		False	journal-article
+10.4049/jimmunol.198.supp.158.3	yes	1.00	0		False	journal-article
+10.4049/jimmunol.200.supp.183.5	yes	1.00	0		False	journal-article
+10.4049/jimmunol.196.supp.61.1	yes	1.00	0		False	journal-article
+10.20267/j.issn.2096-3807.2025.03.028	not-in-crossref				False	

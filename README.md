@@ -1,14 +1,49 @@
 # famous-people
 
-Homemade Cursor skill. Fully understand a researcher from public sources, with every line cited, to help choose an advisor or a collaborator. It can also write one biologist’s scientific life as a Chinese WeChat longread.
+Explore a person through public sources, across professions and eras. Give a name to choose an angle, combine several, or ask a specific question directly. The command is still `/famous-bio`.
 
-自制 Cursor 技能。从公开来源全面了解一位研究者，逐条标出处，帮助选导师、找合作者；也可以把一位生物学家的科学人生写成中文公众号长文。
+从公开资料认识一个人。可以是作家、企业家、运动员、艺术家、研究者，也可以是只留下少量公开作品的普通人。保留 `/famous-bio` 命令、研究者档案和「生物学名人系列」长文。
 
-## What it does / 它做什么
+## Choose an angle / 先选角度
 
-Give it a researcher name. It collects and organizes what is public about that person, so that you can choose an advisor or a collaborator, or simply get to know them. Every line cites a page, record or paper that was actually opened; what could not be found is marked unknown.
+Start with `/famous-bio <name>`. Choose by number or in your own words. A specific request skips the menu. See [the portrait guide](profile/PERSON.md).
 
-给一位研究者的姓名，它从公开来源收集并整理关于这个人的信息，帮你选导师、选合作者，或者了解这个人。每一条都带一个真正打开过的页面、记录或论文；找不到的写未知。
+| 选择 / Choice | 关心的问题 |
+|---|---|
+| 0 全面了解 / Overview | 哪些经历、作品和关系最能解释这个人的变化？ |
+| 1 社会角色与公众评价 / Public life | 参与过什么公共事务？不同群体怎么看？ |
+| 2 事业与作品 / Career and work | 做了什么？其中哪些决定是他自己做的？ |
+| 3 科研与学术 / Scholarship | 解决了什么问题？同行怎样检验？ |
+| 4 私下的一面 / Offstage | 从公开访谈、自述和具名回忆里能看到哪些兴趣、习惯和相处片段？ |
+| 5 合作与交往 / Collaborations | 和谁共事？如何分工、互相影响？ |
+| 6 成长与转折 / Turning points | 哪些经历改变了后来的选择？ |
+
+```text
+你：/famous-bio 汪曾祺
+助手：你想从哪些角度认识汪曾祺？（列出选项）
+你：2+4，想知道他谈吃的那些文章和日常兴趣有什么联系。
+你：再加上他与其他作家的交往，重点看对写作的影响。
+```
+
+也可以直接说 `/famous-bio 全面了解一位导演，重点看作品和社会影响`，加上姓名即可跳过菜单。只问一项就查一项。调研时区分可核实的事件、本人自述、旁人回忆和综合判断，注明来源。需要文件时，通用人物报告写入 `work/<slug>/PORTRAIT.md`。
+
+## Dual-axis routing / 双维路由
+
+Pick a strategy by person type, then pick a side or a full weave by the 0–6 angles. The [strategy registry](strategies/README.md) says where to look, what to trust, which traps to avoid, and which scripts and templates to use. The researcher pack is the first complete playbook. Other person types currently use [Person portrait](profile/PERSON.md), [Social matching](strategies/SOCIAL_MATCHING.md) and [Privacy](profile/PRIVACY.md) until a dedicated pack is filled from a public demo.
+
+先按人物类型选策略，再按 0–6 角度选侧面或全面串联。[人物策略注册表](strategies/README.md) 写明去哪找、信什么、防什么坑、用哪套脚本和模板。科研工作者是首个完备策略包。其他人物类型现阶段走 [多角度人物调研](profile/PERSON.md)、[社交媒体匹配](strategies/SOCIAL_MATCHING.md) 和 [隐私与中立](profile/PRIVACY.md)，待对应公开 demo 后再补专属策略包。
+
+## Social matching across person types / 跨人物社交媒体匹配
+
+[Social matching](strategies/SOCIAL_MATCHING.md) is shared by every person type. Mining collects public entrances; filing keeps only accounts whose ownership is shown, graded A / B / C. Look only at what is visible without signing in. A login wall is written `not checked: sign-in needed` / `未查：需要登录`. Details and the platform list are in that file and in section K of [the source checklist](profile/SOURCES.md).
+
+[社交媒体匹配](strategies/SOCIAL_MATCHING.md) 适用于所有人物类型。挖掘阶段找全公开入口；入档阶段只保留归属已被证明的账号，按 A / B / C 分级。只看不登录就能看到的内容。遇到登录墙写 `not checked: sign-in needed` / `未查：需要登录`。细则和平台清单见该文件，以及[来源清单](profile/SOURCES.md)第 K 节。
+
+## Optional researcher profile / 专项：研究者档案
+
+For a full researcher profile or advisor selection, use the dedicated workflow below. Other portraits do not need scholarly databases or this template.
+
+完整研究者档案或选导师时才用下表。只看科研成果时可以直接[从论文到选题](profile/RESEARCH_FIT.md)。
 
 | Part of the profile | What goes in |
 |---|---|
@@ -31,7 +66,7 @@ A person with little public information gets a short profile that says so. Nothi
 
 公开信息很少的人，得到的是一份写明“很少”的短档案，不会凑数。
 
-## Quick start / 快速开始
+### Researcher tools / 研究者工具
 
 ```text
 python3 profile/scripts/openalex_author.py search --name "Given Family"
@@ -46,11 +81,26 @@ Read `profile/PRIVACY.md` and `profile/WORKFLOW.md` first. Copy `profile/templat
 
 先读 `profile/PRIVACY.md` 和 `profile/WORKFLOW.md`，再把 `profile/templates/` 里的模板复制到 `work/<slug>/PROFILE.md` 填写。脚本只用 Python 标准库和公开来源，不覆盖已有文件。
 
+## Follow a research question / 从论文到选题
+
+Ask for a paper inventory, a synthesis, or a proposal for a specific lab. These are optional follow-ups, not extra sections in every profile. [Research fit](profile/RESEARCH_FIT.md) shows how to report coverage, distinguish evidence from interpretation, and keep an applicant's plan separate from the public record. Mining searches widely across sources; filing keeps only items that meet the evidence and attribution bar. Three template pairs sit in `profile/templates/`: paper archive `paper-archive.{en,zh}.md`, figure-level evidence `evidence-matrix.{en,zh}.md`, and proposal / interview brief `research-proposal-brief.{en,zh}.md`. Only a full 0–17 researcher profile uses `check_profile.py`.
+
+可以直接问其中一步，也可以沿用已有档案继续问。只查论文时给出检索范围和研究脉络；需要拟课题时，才结合申请者的背景和已明确的任务。见[论文与选题](profile/RESEARCH_FIT.md)。线索阶段跨源尽量找全，入档阶段按证据层级与归属核验过滤。`profile/templates/` 里有三组模板：论文库 `paper-archive.{en,zh}.md`、逐图核验 `evidence-matrix.{en,zh}.md`、课题与面谈简报 `research-proposal-brief.{en,zh}.md`。仅完整 0–17 节研究者档案使用 `check_profile.py`。
+
+```text
+/famous-bio 查这位研究者的全部论文，按科学问题梳理，说明哪些只看到了摘要。
+/famous-bio 我从邻近领域转来。按这个组目前的需求拟一个博后课题，列出我先要读懂的工作。
+```
+
 ## Worked example / 案例
 
 [`examples/doudna/`](examples/doudna/README.md) is a full profile of a well-known public scientist, in English and Chinese, with the data files behind it. Every fact carries a source that was opened on the day. It shows the method and its limits; it is not an assessment of the person.
 
 [`examples/doudna/`](examples/doudna/README.md) 是一位知名公开科学家的完整档案，中英文各一份，附带背后的数据文件。每个事实都带当天打开过的来源。它演示方法和局限，不是对这个人的评价。
+
+[`examples/cheng-liang/`](examples/cheng-liang/README.md) is a second full profile, in English and Chinese. It shows a common pinyin name, OpenAlex split and contamination, a move between institutions, and institution-page social links that are not personal accounts. It is a method demonstration, not an assessment of the person.
+
+[`examples/cheng-liang/`](examples/cheng-liang/README.md) 是第二份完整档案，中英文各一份。它演示高频拼音重名、OpenAlex 拆分与误并、跨机构迁移，以及机构页外链并非个人账号。它演示方法，不是对这个人的评价。
 
 ## Privacy and neutrality / 隐私和中立
 
@@ -94,9 +144,9 @@ Needs Python 3.10+. The slash command is `/famous-bio`. This skill is not auto-a
 
 ## Use / 用法
 
-This section is for the longread mode. For researcher profiles see Quick start above.
+This section is for the longread mode. For general portraits see Choose an angle above.
 
-本节是长文模式；研究者档案见上面的快速开始。
+本节是生物学名人长文模式；通用人物调研见上面的「先选角度」。
 
 In the workspace where you want `work/<slug>/`:
 
@@ -127,7 +177,12 @@ Use existing plates and photographs. Do not draw diagrams for the article.
 
 | Path | Role |
 |------|------|
-| `SKILL.md` | Agent entry: what the piece is, and the four steps |
+| `SKILL.md` | Entry point: choose person-type strategy, then angles, and route the request |
+| `strategies/README.md` | Person-type strategy registry: dual-axis routing, four-piece packs, expansion slots |
+| `strategies/SOCIAL_MATCHING.md` | Cross-cutting social matching: public entrances, A/B/C ownership grades, sign-in walls |
+| `profile/PERSON.md` | General portraits, evidence by angle and source attribution |
+| `profile/RESEARCH_FIT.md` | Paper inventory, research synthesis and project fit |
+| `references/longread.md` | Four steps for the biology longread |
 | `references/style.md` | How the prose should read, and the revision questions |
 | `references/research.md` | Where to look, and how deep |
 | `references/figures.md` | Where to find figures, licenses, captions |
@@ -138,9 +193,10 @@ Use existing plates and photographs. Do not draw diagrams for the article.
 | `profile/WORKFLOW.md` | The researcher profile workflow, step by step, English and Chinese |
 | `profile/PRIVACY.md` | What is collected, what never is, how to word reactions |
 | `profile/SOURCES.md` | Source checklist with addresses and cautions |
-| `profile/templates/` | Profile templates (English, Chinese), first email and interview questions |
+| `profile/templates/` | Profile templates (English, Chinese), first email and interview questions; plus paper archive `paper-archive.{en,zh}.md`, evidence matrix `evidence-matrix.{en,zh}.md`, and proposal / interview brief `research-proposal-brief.{en,zh}.md` |
 | `profile/scripts/` | OpenAlex, ORCID, Crossref, NIH, lab page, social links, co-author network, the profile check, and offline tests |
 | `examples/doudna/` | One finished profile, English and Chinese, with its data files and source log |
+| `examples/cheng-liang/` | A second finished profile, English and Chinese, with public-data caveats for a common name and split OpenAlex ids |
 
 `work/` holds one article's notes and draft. It is gitignored and is not part of this package. So are private exemplars and the previous rebuild notes.
 

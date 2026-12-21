@@ -108,6 +108,131 @@ class SocialLinks(unittest.TestCase):
             self.assertNotIn("sharer", text)
             self.assertIn("sign-in", text)
 
+    def test_new_platform_hosts(self):
+        self.assertEqual(social_links.platform_of("https://www.bilibili.com/video/BV1xx"), "Bilibili")
+        self.assertEqual(social_links.platform_of("https://space.bilibili.com/12345"), "Bilibili")
+        self.assertEqual(social_links.platform_of("https://www.xiaohongshu.com/user/profile/abc"), "Xiaohongshu")
+        self.assertEqual(social_links.platform_of("https://xhslink.com/a/xyz"), "Xiaohongshu")
+        self.assertEqual(social_links.platform_of("https://www.douyin.com/user/abc"), "Douyin")
+        self.assertEqual(social_links.platform_of("https://www.xiaoyuzhoufm.com/podcast/abc"), "Podcast")
+        self.assertEqual(social_links.platform_of("https://podcasts.apple.com/us/podcast/id123"), "Podcast")
+        self.assertEqual(social_links.platform_of("https://open.spotify.com/show/abc123"), "Podcast")
+        self.assertEqual(social_links.platform_of("https://open.spotify.com/episode/xyz"), "Podcast")
+        self.assertIsNone(social_links.platform_of("https://open.spotify.com/track/abc123"))
+        self.assertIsNone(social_links.platform_of("https://open.spotify.com/album/abc123"))
+        self.assertIsNone(social_links.platform_of("https://open.spotify.com/artist/abc123"))
+
+    def test_xiaohongshu_and_douyin_need_sign_in(self):
+        self.assertIn("Xiaohongshu", social_links.SIGN_IN_ONLY)
+        self.assertIn("Douyin", social_links.SIGN_IN_ONLY)
+        html = ("<a href=\"https://www.xiaohongshu.com/user/profile/abc\">XHS</a>"
+                "<a href=\"https://www.douyin.com/user/xyz\">DY</a>")
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "page.html")
+            out = os.path.join(d, "links.md")
+            with open(src, "w", encoding="utf-8") as fh:
+                fh.write(html)
+            r = subprocess.run([sys.executable, "-B", os.path.join(HERE, "social_links.py"), "page",
+                                "--file", src, "--out", out], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with open(out, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("Xiaohongshu", text)
+            self.assertIn("Douyin", text)
+            self.assertIn("sign-in", text)
+
+    def test_page_skips_share_buttons_and_ordinary_spotify_music(self):
+        html = ("<a href=\"https://space.bilibili.com/99\">space</a>"
+                "<a href=\"https://www.bilibili.com/share?foo=1\">share</a>"
+                "<a href=\"https://www.xiaohongshu.com/share/note\">share</a>"
+                "<a href=\"https://www.douyin.com/share/video/1\">share</a>"
+                "<a href=\"https://open.spotify.com/track/abc123\">song</a>"
+                "<a href=\"https://open.spotify.com/show/show123\">show</a>")
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "page.html")
+            out = os.path.join(d, "links.md")
+            with open(src, "w", encoding="utf-8") as fh:
+                fh.write(html)
+            r = subprocess.run([sys.executable, "-B", os.path.join(HERE, "social_links.py"), "page",
+                                "--file", src, "--out", out], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with open(out, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("https://space.bilibili.com/99", text)
+            self.assertIn("https://open.spotify.com/show/show123", text)
+            self.assertNotIn("/share", text)
+            self.assertNotIn("/track/", text)
+
+    def test_backlink_status_local_host_match(self):
+        self.assertEqual(
+            social_links.backlink_status(["https://www.example.org/"], "https://example.org"),
+            "yes")
+        self.assertEqual(
+            social_links.backlink_status(["https://other.example/"], "https://example.org"),
+            "no")
+        self.assertEqual(
+            social_links.backlink_status(["http://www.example.org/lab/"], "https://example.org/lab"),
+            "yes")
+        self.assertEqual(
+            social_links.backlink_status(["https://example.org/other"], "https://example.org/lab"),
+            "no")
+        self.assertEqual(
+            social_links.backlink_status(["https://example.org"], None),
+            "not checked (no --official-url)")
+        self.assertEqual(
+            social_links.backlink_status(["https://example.org"], ""),
+            "not checked (no --official-url)")
+
+    def test_github_public_json_format_and_backlink(self):
+        data = {
+            "login": "jane-roe",
+            "name": "Jane Roe",
+            "bio": "Public bio",
+            "company": "Example Lab",
+            "location": "Example City",
+            "blog": "https://www.example.org/",
+            "public_repos": 3,
+            "created_at": "2020-01-01T00:00:00Z",
+            "updated_at": "2026-01-02T00:00:00Z",
+            "html_url": "https://github.com/jane-roe",
+            "followers": 99,
+            "following": 12,
+        }
+        raw = (
+            b'{"login":"jane-roe","name":"Jane Roe","bio":"Public bio","company":"Example Lab",'
+            b'"location":"Example City","blog":"https://www.example.org/","public_repos":3,'
+            b'"created_at":"2020-01-01T00:00:00Z","updated_at":"2026-01-02T00:00:00Z",'
+            b'"html_url":"https://github.com/jane-roe","followers":99,"following":12}'
+        )
+        hit = social_links.format_github(
+            data, raw, "https://api.github.com/users/jane-roe",
+            official_url="https://example.org", fetched="2026-01-03 12:00 CST")
+        self.assertIn("# GitHub public profile: https://github.com/jane-roe", hit)
+        self.assertIn("- Source: https://api.github.com/users/jane-roe", hit)
+        self.assertIn("- Fetched: 2026-01-03 12:00 CST", hit)
+        self.assertIn("- Login: jane-roe", hit)
+        self.assertIn("- Name: Jane Roe", hit)
+        self.assertIn("- Bio: Public bio", hit)
+        self.assertIn("- Company: Example Lab", hit)
+        self.assertIn("- Location: Example City", hit)
+        self.assertIn("- Blog: https://www.example.org/", hit)
+        self.assertIn("- Public repos: 3", hit)
+        self.assertIn("- Account created: 2020-01-01T00:00:00Z", hit)
+        self.assertIn("- Account updated: 2026-01-02T00:00:00Z", hit)
+        self.assertIn("- Backlink to official site: yes", hit)
+        self.assertIn("sha256 of reply:", hit)
+        self.assertNotIn("- Followers:", hit)
+        self.assertNotIn("- Following:", hit)
+        self.assertIn("Not collected: followers", hit)
+        miss = social_links.format_github(
+            data, raw, "https://api.github.com/users/jane-roe",
+            official_url="https://other.example", fetched="2026-01-03 12:00 CST")
+        self.assertIn("- Backlink to official site: no", miss)
+        none = social_links.format_github(
+            data, raw, "https://api.github.com/users/jane-roe",
+            fetched="2026-01-03 12:00 CST")
+        self.assertIn("- Backlink to official site: not checked (no --official-url)", none)
+
 
 def run_check(path):
     return subprocess.run([sys.executable, "-B", os.path.join(HERE, "check_profile.py"), path],
